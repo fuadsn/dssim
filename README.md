@@ -1,6 +1,6 @@
 # RGBA Structural Similarity
 
-This tool computes (dis)similarity between two or more PNG &/or JPEG images using an algorithm approximating human vision. Comparison is done using a variant of [the SSIM algorithm](https://ece.uwaterloo.ca/~z70wang/research/ssim/).
+This tool computes (dis)similarity between two or more PNG and JPEG images (with optional WebP support) using an algorithm approximating human vision. Comparison is done using a variant of [the SSIM algorithm](https://ece.uwaterloo.ca/~z70wang/research/ssim/).
 
 The value returned is 1/SSIM-1, where 0 means identical image, and >0 (unbounded) is amount of difference. Values are not directly comparable with other tools. [See below](#interpreting-the-values) on interpreting the values.
 
@@ -53,12 +53,19 @@ The version is printed when you run `dssim -h`.
 
 ### Build from source
 
-You'll need [Rust 1.63](https://rustup.rs) or later. Clone the repo and run:
+You'll need [Rust 1.90](https://rustup.rs) or later. Clone the repo and run:
 
     rustup update
     cargo build --release
 
 Will give you `./target/release/dssim`.
+
+WebP support is optional. To compare WebP files directly, build with the
+`webp-static` feature (which compiles libwebp from source):
+
+    cargo build --release --features webp-static
+
+Then run `./target/release/dssim original.webp modified.webp`.
 
 ## Accuracy
 
